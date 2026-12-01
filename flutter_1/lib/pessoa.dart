@@ -1,5 +1,3 @@
-
-
 abstract class Pessoa {
 
   //Atributos
@@ -23,5 +21,7 @@ abstract class Pessoa {
 
   String get cpf => _cpf;
   void cadastrar();
+
+  Map<String, dynamic> toMap();
 
 }

@@ -31,4 +31,30 @@ class Doador extends Pessoa {
   void cadastrar() {
     print("Doador $nome registrado no banco de sangue.");
   }
+
+  @override
+  Map<String, dynamic> toMap() {
+    return {
+      'tipo': 'doador',
+      'nome': nome,
+      'cpf': cpf,
+      'rg': rg,
+      'dataNascimento': dataNascimento.toIso8601String(),
+      'id': id,
+      'tipoSanguineo': tipoSanguineo,
+      'observacaoMedica': observacaoMedica,
+    };
+  }
+
+  factory Doador.fromMap(Map<String, dynamic> map) {
+    return Doador(
+      nome: map['nome'],
+      cpf: map['cpf'],
+      rg: map['rg'],
+      dataNascimento: DateTime.parse(map['dataNascimento']),
+      id: map['id'],
+      tipoSanguineo: map['tipoSanguineo'],
+      observacaoMedica: map['observacaoMedica'],
+    );
+  }
 }
